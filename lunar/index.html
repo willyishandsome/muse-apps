@@ -3,18 +3,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>農曆大字曆</title><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="農曆曆">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#1a0f0a;color:#fff7e6;font-family:-apple-system,"PingFang TC",sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-#solar{font-size:28px;color:#ffd9a0}#lunar{font-size:84px;font-weight:800;line-height:1.15;margin:16px 0;color:#ffdf6b}
-#ganzhi{font-size:30px;color:#ffb27a}#jieqi{font-size:34px;margin-top:20px;background:#7a1f1f;padding:14px 28px;border-radius:20px;display:none}
+*{box-sizing:border-box;margin:0}body{background:#1a0f0a;color:#fff7e6;font-family:-apple-system,"PingFang TC",sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center}
+#solar{font-size:24px;color:#ffd9a0}#lunar{font-size:62px;font-weight:800;line-height:1.2;margin:8px 0;color:#ffdf6b}
+#ganzhi{font-size:26px;color:#ffb27a}#jieqi{font-size:34px;margin-top:20px;background:#7a1f1f;padding:14px 28px;border-radius:20px;display:none}
 #worship{font-size:40px;font-weight:700;margin-top:24px;color:#ff8a8a;display:none}
-#next{font-size:24px;color:#cbb;margin-top:28px;line-height:1.6}
-button{margin-top:32px;font-size:30px;padding:18px 44px;border:0;border-radius:999px;background:#c62828;color:#fff;font-weight:700}
+#next{font-size:21px;color:#cbb;margin-top:14px;line-height:1.6}
+button{margin-top:18px;font-size:26px;padding:13px 38px;border:0;border-radius:999px;background:#c62828;color:#fff;font-weight:700}
 button:active{filter:brightness(1.5)}
 </style></head><body>
 <div id="solar"></div><div id="lunar"></div><div id="ganzhi"></div>
 <div id="jieqi"></div><div id="worship"></div><div id="next"></div>
 <button onclick="speak()">🔊 唸給我聽</button>
-<div style="margin-top:36px;background:#2a1810;border-radius:24px;padding:22px;width:100%;max-width:520px">
+<div style="margin-top:20px;background:#2a1810;border-radius:24px;padding:16px;width:100%;max-width:520px">
 <div style="font-size:28px;font-weight:700;margin-bottom:14px">查農曆</div>
 <input type="date" id="qdate" style="font-size:28px;padding:12px;border-radius:14px;border:0;width:100%">
 <button onclick="queryDate()" style="width:100%;margin-top:14px">查這天</button>
@@ -47,7 +47,7 @@ function jieqi(date){const y=date.getFullYear();const base=Date.UTC(1900,0,6,2,5
 const now=new Date(),L=lunar(now),wk='日一二三四五六'[now.getDay()];
 const lunarText=(L.leap?'閏':'')+months[L.m-1]+'月'+days[L.d-1];
 document.getElementById('solar').textContent=`國曆 ${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 星期${wk}`;
-document.getElementById('lunar').textContent='農曆\n'+lunarText;
+document.getElementById('lunar').textContent='農曆 '+lunarText;
 const gz=gan[(L.y-4)%10]+zhi[(L.y-4)%12];
 document.getElementById('ganzhi').textContent=`${gz}年（${animal[(L.y-4)%12]}年）`;
 const jq=jieqi(now);if(jq){const e=document.getElementById('jieqi');e.style.display='block';e.textContent='今天節氣：'+jq}
