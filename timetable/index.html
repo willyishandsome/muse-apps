@@ -491,6 +491,9 @@ const overrides=JSON.parse(localStorage.getItem('schedOverride')||'{}');
 function daySched(d){return (overrides[d]||SCHED[d]||[])}
 const now=new Date(),gsat=new Date(2027,0,22);
 const days=Math.ceil((gsat-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+const gsatCard=document.getElementById('gsat').parentElement;
+gsatCard.style.cssText='max-width:560px;margin:calc(env(safe-area-inset-top,0px) + 14px) auto 4px;padding:16px;background:#171a22;border:1px solid #262b38;border-radius:18px;font-family:-apple-system,"PingFang TC",sans-serif;text-align:center';
+document.body.prepend(gsatCard);
 document.getElementById('gsat').textContent=days>0?`學測剩 ${days} 天`:'學測加油！';
 const tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),tmDay=tm.getDay();
 document.getElementById('tmTitle').textContent=`明日課表（${tm.getMonth()+1}/${tm.getDate()} 週${'日一二三四五六'[tmDay]}）`;
